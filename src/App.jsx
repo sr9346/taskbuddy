@@ -1,23 +1,30 @@
-import TaskList from "./TaskList";
-import ProgressTracker from "./progressTracker";
-import TaskForm from "./taskform";
 
+import Taskform from "./Components/Taskform";
+import TaskList from "./Components/TaskList";
+import Progresstracker from "./Components/Progresstracker";
+import { useEffect, useState } from "react";
 
-function App() {
-  return (
+export default function App() {
+  const [tasks, setTasks] = useState([]);
+
+  useEffect(() => {
+    localStorage.setItem
+    ("tasks", JSON.stringify(tasks))
+  });
+
+  const addTask = (task) => {
+    setTasks([...tasks,task]);
+  }
+
+  return(
     <div>
-      <h1>TaskBuddy</h1>
-      <p>Welcome to TaskBuddy, your personal task management app!</p>
-      
-      <TaskForm/>
-      <TaskList/>
-      <progressTracker/>
-
+      <h1>Task Focus</h1>
+      <p>Our friendly TaskManager</p>
+      <Taskform addTask = {addTask}/>
+      <TaskList />
+      <Progresstracker />
+      <button>Clear all tasks</button>
     </div>
   )
-
-  
-  
 }
 
-export default App
